@@ -99,15 +99,9 @@ The application uses a relational MySQL database (`sadfinalproject`) containing 
 
 The project follows a **monolithic Java Swing desktop architecture**. Departmental GUI components interact with a centralized JDBC utility to retrieve or update records. DTOs (Data Transfer Objects) represent database records and facilitate data transfer between the data access and presentation components.
 
-**Architecture Diagram:**
-<p align="center">
-  <img src="assets/architecture-diagram.png" width="600" alt="Architecture Diagram">
-</p>
-
-**Project Structure:**
-<p align="center">
-  <img src="assets/project-structure.png" width="400" alt="Project Structure">
-</p>
+| Architecture Diagram | Project Structure |
+| :---: | :---: |
+| <img src="assets/architecture-diagram.png" width="380" alt="Architecture Diagram"> | <img src="assets/project-structure.png" width="250" alt="Project Structure"> |
 
 - **`src/GUI`**: Swing views organized by department (AccountsOffice, FrontOffice, HumanResourcesOffice, MarketingAndSale, etc.).
 - **`src/dto`**: Data Transfer Objects used to represent database records and transfer data between application components.

@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <strong>EvalsResort</strong> is a comprehensive Java desktop ERP application designed to manage hotel, restaurant, housekeeping, maintenance, and HR operations. It features departmental dashboards, complex relational data handling, and dynamic reporting.
+  <strong>EvalsResort</strong> is a comprehensive Java desktop application designed to manage hotel, restaurant, housekeeping, maintenance, and HR operations. It features departmental dashboards, complex relational data handling, and dynamic reporting.
 </p>
 
 > *Note: This was developed as an academic group project. The section below details the specific modules and architectural components I personally implemented.*
@@ -20,10 +20,10 @@
 This was a collaborative group project (4 active contributors). To ensure clarity, here is a breakdown of my specific contributions versus the team's work:
 
 **Modules I Personally Developed:**
-- **Foundational Architecture:** Designed the initial project skeleton, database schema, and package structure that the team used as the baseline.
-- **Marketing, Sales & Analytics GUI:** Built the complete Swing user interface for the Sales module.
-- **Human Resources & Accounts GUI:** Built the employee management, payroll, and attendance interfaces.
-- **Data Visualization:** Developed the entire `util/LineChart` and graph utilities using **JFreeChart** to render business analytics dashboards.
+- **Foundational Architecture:** Designed the initial project structure, package foundation, and initial database schema. Collaborated with team members on subsequent database extensions and integration.
+- **Marketing, Sales & Analytics GUI:** Developed the Swing presentation layer for the Marketing, Sales, and Analytics modules, including dashboards, revenue summaries, package analysis, and reservation reporting.
+- **Human Resources GUI:** Developed the employee management, payroll, attendance, and training interfaces.
+- **Data Visualization:** Developed the `util/LineChart` and graph utilities using **JFreeChart** to render business analytics dashboards.
 
 **Team Contributions (Built by other members):**
 - Front Office (Guest check-in, room allocation).
@@ -42,14 +42,12 @@ The application utilizes JasperReports for invoice generation and JFreeChart for
 ## ✨ System Features
 
 ### 📊 Marketing, Sales & Analytics (My Contribution)
-- Comprehensive sales dashboards summarizing revenue and operations.
-- Analyzed popular packages and reservation summaries.
-- Dynamic bar and line charts to track top-selling food, drinks, and departmental performance.
+- Developed Swing interfaces for sales dashboards, revenue summaries, package analysis, and reservation reporting.
+- Implemented dynamic visualizations, including **bar charts for comparing top-selling food and beverage items**, and **line charts for visualizing revenue trends over time**.
 
-### 👥 Human Resources & Accounts (My Contribution)
-- Managed employee records, positions, and departments.
-- Interfaces for payroll tracking, attendance, and training programs.
-- Generated department and worker reports via JasperReports.
+### 👥 Human Resources (My Contribution)
+- Built interfaces for employee records, positions, and departments.
+- Developed UI workflows for payroll tracking, attendance, and training programs.
 
 ### 🍽️ Restaurant & Operations (Team Contribution)
 - End-to-end restaurant reservation workflow (tables, meals, payment, billing).
@@ -62,13 +60,23 @@ The application utilizes JasperReports for invoice generation and JFreeChart for
 | :--- | :--- |
 | **Language** | Java 11 |
 | **UI Framework** | Java Swing, NetBeans GUI Builder, FlatLaf 3.4.1 |
-| **Database** | MySQL 8.4, JDBC |
+| **Database** | MySQL 8.x, JDBC |
 | **Reporting/Charts**| JasperReports 6.20, JFreeChart 1.5.3 |
 | **Build Tool** | Apache Ant (NetBeans) |
 
+## 📸 System Showcase
+
+| Sales Dashboard | HR Management |
+| :---: | :---: |
+| <img src="assets/sales-dashboard.png" width="400" alt="Sales"> | <img src="assets/hr-dashboard.png" width="400" alt="HR"> |
+
+| Payroll Management | Analytics Charts |
+| :---: | :---: |
+| <img src="assets/payroll.png" width="400" alt="Payroll"> | <img src="assets/analytics.png" width="400" alt="Analytics"> |
+
 ## 🗄️ Database Schema
 
-The application is backed by a massive relational MySQL database (`sadfinalproject`) utilizing numerous join tables for many-to-many relationships. 
+The application uses a relational MySQL database (`sadfinalproject`) containing multiple interconnected tables and many-to-many relationships. 
 
 **Core Domains:**
 - **Front Office:** `guest`, `rooms`, `rooms_has_guest`, `package`
@@ -77,37 +85,64 @@ The application is backed by a massive relational MySQL database (`sadfinalproje
 - **Operations:** `maintenance`, `maintenance_request`, `attendance`
 
 **Entity-Relationship Diagram (Quadrants):**
-*(Hover or click to view the full schema)*
+*(Click each quadrant to view in full size)*
 <p align="center">
-  <img src="assets/er-diagram-left-top.png" width="49%" alt="ER Diagram Left Top">
-  <img src="assets/er-diagram-right-top.png" width="49%" alt="ER Diagram Right Top">
+  <a href="assets/er-diagram-left-top.png"><img src="assets/er-diagram-left-top.png" width="49%" alt="ER Diagram Left Top"></a>
+  <a href="assets/er-diagram-right-top.png"><img src="assets/er-diagram-right-top.png" width="49%" alt="ER Diagram Right Top"></a>
 </p>
 <p align="center">
-  <img src="assets/er-diagram-left-bottom.png" width="49%" alt="ER Diagram Left Bottom">
-  <img src="assets/er-diagram-right-bottom.png" width="49%" alt="ER Diagram Right Bottom">
+  <a href="assets/er-diagram-left-bottom.png"><img src="assets/er-diagram-left-bottom.png" width="49%" alt="ER Diagram Left Bottom"></a>
+  <a href="assets/er-diagram-right-bottom.png"><img src="assets/er-diagram-right-bottom.png" width="49%" alt="ER Diagram Right Bottom"></a>
 </p>
 
-## 🏗️ System Architecture & Setup
+## 🏗️ System Architecture & Project Structure
 
-The project is a **monolithic desktop application** utilizing a Swing MVC-style architecture:
+The project follows a **monolithic Java Swing desktop architecture**. Departmental GUI components interact with a centralized JDBC utility to retrieve or update records. DTOs (Data Transfer Objects) represent database records and facilitate data transfer between the data access and presentation components.
 
-1. **Presentation Layer:** `JFrame` and `JPanel` classes handle user interaction and layout.
-2. **Data Access Layer:** A centralized `util/MySQL` class handles JDBC connections, executing SQL queries and mapping `ResultSet` objects to DTOs.
-3. **Visualization:** `util/LineChart` and other graph utilities process data to render JFreeChart visualizations.
-4. **Reporting:** Precompiled `.jasper` templates accept DTOs to generate PDF invoices.
+**Architecture Diagram:**
+<p align="center">
+  <img src="assets/architecture-diagram.png" width="600" alt="Architecture Diagram">
+</p>
 
-### How to Run
-1. Clone the repository to your local machine.
-2. Open the project in NetBeans (or IntelliJ) using Apache Ant.
-3. Update the database credentials in `util/MySQL.java` (or configuration file).
-4. Build and run the main application file.
+**Project Structure:**
+<p align="center">
+  <img src="assets/project-structure.png" width="400" alt="Project Structure">
+</p>
+
+- **`src/GUI`**: Swing views organized by department (AccountsOffice, FrontOffice, HumanResourcesOffice, MarketingAndSale, etc.).
+- **`src/dto`**: Data Transfer Objects used to represent database records and transfer data between application components.
+- **`src/util`**: Shared utility classes, including database connectivity, chart generation, and application-wide helper functions.
+- **`src/other/tools`**: Custom UI components and utilities.
+
+## ⚙️ Setup & Installation
+
+### Prerequisites
+- **JDK 11** (tested environment).
+- **MySQL Server 8.x**.
+- **NetBeans IDE** (or Apache Ant installed).
+- All required JAR dependencies (JFreeChart, JasperReports, JDBC) are bundled in the project's `lib` folder.
+
+### 1. Database Setup
+1. Open your MySQL client (e.g., MySQL Workbench, phpMyAdmin).
+2. Create a new database named `sadfinalproject`.
+3. Import the `sadfinalproject.sql` file located in the `database/` folder of this repository.
+
+### 2. Configuration
+1. Open the project in NetBeans.
+2. Navigate to the centralized database utility (e.g., `util/MySQL.java`).
+3. Update the database connection credentials (`hostname`, `port`, `database name`, `username`, `password`) to match your local MySQL setup.
+
+### 3. Build and Run
+1. Clean and Build the project using Apache Ant.
+2. Run the application by executing the main class: **`GUI.SignIn`**.
 
 ## 🚀 Known Limitations & Future Enhancements
 
 *(Note: As an academic group project, the following production-level improvements were identified for future iterations).*
-- [ ] **Security:** Remove hardcoded database credentials from `MySQL.java` and use a configuration file.
+- [ ] **Security:** Remove hardcoded database credentials from the source code and use a configuration file.
 - [ ] **Security:** Implement Prepared Statements to prevent SQL injection.
-- [ ] **Security:** Add real authentication, password hashing, and role-based authorization.
+- [ ] **Security:** Implement secure password hashing, strengthen role-based access control, and improve authentication-state management.
+- [ ] **Architecture:** Improve separation of concerns by introducing dedicated service classes between presentation and data access components.
 - [ ] **Architecture:** Wrap critical transactions (like reservations and billing) to ensure rollback capability.
 - [ ] **Testing:** Add JUnit tests for data access and reporting workflows.
 

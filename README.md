@@ -68,11 +68,11 @@ The application utilizes JasperReports for invoice generation and JFreeChart for
 
 | Sales Dashboard | HR Management |
 | :---: | :---: |
-| <img src="assets/sales-dashboard.png" width="400" alt="Sales"> | <img src="assets/hr-dashboard.png" width="400" alt="HR"> |
+| <img src="assets/marketing-sales-sales.png" width="400" alt="Sales"> | <img src="assets/hr-employee-management.png" width="400" alt="HR"> |
 
 | Payroll Management | Analytics Charts |
 | :---: | :---: |
-| <img src="assets/payroll.png" width="400" alt="Payroll"> | <img src="assets/analytics.png" width="400" alt="Analytics"> |
+| <img src="assets/accounts-payroll.png" width="400" alt="Payroll"> | <img src="assets/marketing-sales-popular-packages.png" width="400" alt="Analytics"> |
 
 ## 🗄️ Database Schema
 

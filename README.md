@@ -27,7 +27,7 @@ This was a collaborative group project (4 active contributors). To ensure clarit
 
 **Team Contributions (Built by other members):**
 - Front Office (Guest check-in, room allocation).
-- Restaurant & Bar Billing workflows.
+- Restaurant & Bar Billing workflows (located in `src/GUI/Resturant`).
 - Housekeeping and Maintenance scheduling.
 - Core JDBC execution logic and backend DTO mapping.
 
@@ -103,7 +103,7 @@ The project follows a **monolithic Java Swing desktop architecture**. Department
 | :---: | :---: |
 | <img src="assets/architecture-diagram.png" width="380" alt="Architecture Diagram"> | <img src="assets/project-structure.png" width="250" alt="Project Structure"> |
 
-- **`src/GUI`**: Swing views organized by department (AccountsOffice, FrontOffice, HumanResourcesOffice, MarketingAndSale, etc.).
+- **`src/GUI`**: Swing views organized by department (AccountsOffice, FrontOffice, HumanresourcesOffice, MarketingAndSale, Resturant, etc.).
 - **`src/dto`**: Data Transfer Objects used to represent database records and transfer data between application components.
 - **`src/util`**: Shared utility classes, including database connectivity, chart generation, and application-wide helper functions.
 - **`src/other/tools`**: Custom UI components and utilities.
@@ -119,7 +119,7 @@ The project follows a **monolithic Java Swing desktop architecture**. Department
 ### 1. Database Setup
 1. Open your MySQL client (e.g., MySQL Workbench, phpMyAdmin).
 2. Create a new database named `sadfinalproject`.
-3. Import the `sadfinalproject.sql` file located in the `database/` folder of this repository.
+3. Import the `sadfinalproject.sql` file located in the root of this repository to generate the necessary tables and sample data. *(Alternatively, you can use the `assets/SADFinalProject.mwb` file to forward-engineer the schema).*
 
 ### 2. Configuration
 1. Open the project in NetBeans.
@@ -128,7 +128,7 @@ The project follows a **monolithic Java Swing desktop architecture**. Department
 
 ### 3. Build and Run
 1. Clean and Build the project using Apache Ant.
-2. Run the application by executing the main class: **`GUI.SignIn`**.
+2. Run the application by executing the main class: **`GUI.General.SignIn`**.
 
 ## 🚀 Known Limitations & Future Enhancements
 
